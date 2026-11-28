@@ -1,4 +1,5 @@
 import argparse
+import re
 from pathlib import Path
 from pypdf import PdfReader
 
@@ -29,6 +30,20 @@ def extract_pdf_text(pdf_path):
 			raise ValueError("No text found in the PDF file")
 		return combined_text
 
+def extract_assignment_strings(raw_text):
+	# Character matching from left to right, use (.+?) so title stops before due date starts
+	pattern = re.compile(r"^\d+\s+(.+?)\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4})\s*$")
+	extracted = []
+	
+	for line in raw_text.splitlines():
+		clean_line = line.strip()
+		match = pattern.match(clean_line)
+		if match is not None:
+			title = match.group(1).strip()
+			date_str = match.group(2).strip()
+			extracted.append((title, date_str))
+	return extracted
+
 def main():
 	args = parse_args()
 	try:
@@ -36,7 +51,8 @@ def main():
 	except Exception as e:
 		print("Error reading syllabus: " + str(e))
 		raise SystemExit(1)
-	print(raw_text)
+	extracted_items = extract_assignment_strings(raw_text)
+	print(extracted_items)
 
 if __name__ == "__main__":
 	main()		
