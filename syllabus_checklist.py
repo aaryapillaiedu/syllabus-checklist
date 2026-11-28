@@ -55,6 +55,12 @@ def parse_assignment_dates(extracted_items):
 		parsed_items.append({"title": title, "due_date": due_date})
 	return parsed_items
 
+def extract_due_date(item):
+	return item["due_date"]
+
+def sort_chronologically(items):
+	return sorted(items, key = extract_due_date)
+
 def main():
 	args = parse_args()
 	try:
@@ -64,7 +70,8 @@ def main():
 		raise SystemExit(1)
 	extracted_items = extract_assignment_strings(raw_text)
 	parsed_items = parse_assignment_dates(extracted_items)
-	print(parsed_items)
+	chronological_items = sort_chronologically(parsed_items)
+	print(chronological_items)
 
 if __name__ == "__main__":
 	main()		
