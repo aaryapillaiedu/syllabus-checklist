@@ -27,12 +27,12 @@ def extract_pdf_text(pdf_path):
 			text = ""
 		if text.strip():
 			pages_text.append(text)
-		#We wait to read all text and then combine before checking if PDF is empy do that it doesnt raise unnecessary error
-		combined_text = "\n".join(pages_text)
-		combined_text = combined_text.strip()
-		if not combined_text:
-			raise ValueError("No text found in the PDF file")
-		return combined_text
+	#We wait to read all text and then combine before checking if PDF is empy do that it doesnt raise unnecessary error
+	combined_text = "\n".join(pages_text)
+	combined_text = combined_text.strip()
+	if not combined_text:
+		raise ValueError("No text found in the PDF file")
+	return combined_text
 
 def extract_assignment_strings(raw_text):
 	# Character matching from left to right, use (.+?) so title stops before due date starts
