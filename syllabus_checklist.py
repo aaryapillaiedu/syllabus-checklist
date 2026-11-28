@@ -1,5 +1,6 @@
 import argparse
 import re
+from datetime import datetime
 from pathlib import Path
 from pypdf import PdfReader
 
@@ -44,6 +45,16 @@ def extract_assignment_strings(raw_text):
 			extracted.append((title, date_str))
 	return extracted
 
+def parse_assignment_dates(extracted_items):
+	parsed_items = []
+	for title, date_str in extracted_items:
+		try:
+			due_date = datetime.strptime(date_str, "%B %d, %Y")
+		except ValueError:
+			continue
+		parsed_items.append({"title": title, "due_date": due_date})
+	return parsed_items
+
 def main():
 	args = parse_args()
 	try:
@@ -52,7 +63,8 @@ def main():
 		print("Error reading syllabus: " + str(e))
 		raise SystemExit(1)
 	extracted_items = extract_assignment_strings(raw_text)
-	print(extracted_items)
+	parsed_items = parse_assignment_dates(extracted_items)
+	print(parsed_items)
 
 if __name__ == "__main__":
 	main()		
