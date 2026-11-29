@@ -42,6 +42,10 @@ python3 syllabus_checklist.py path/pdf_name.pdf
 - [ ] Automatically generates subtasks for each assignment
 - [ ] The task disappears once marked complete
 
+## Video Walkthrough
+https://youtu.be/iXkyOjRRChs
+
+
 ## Author
 
 Aarya Pillai, https://github.com/aaryapillaiedu/syllabus-checklist
