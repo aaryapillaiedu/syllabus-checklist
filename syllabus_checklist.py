@@ -66,13 +66,26 @@ def extract_due_date(item):
 def sort_chronologically(items):
 	return sorted(items, key = extract_due_date)
 
+def countdown(due_date):
+        today = datetime.now().date()
+        assignment_date = due_date.date()
+        days_left = (assignment_date - today).days
+        if days_left < 0:
+                overdue_days = abs(days_left)
+                return "[" + str(overdue_days) + " day(s) overdue]"
+        elif days_left == 0:
+                return "[Due today]"
+        else:
+                return "[" + str(days_left) + " day(s) left]"
+
 def make_checklist(items):
 	if not items:
 		return "Syllabus Checklist\n\nNo assignments and due dates found"
 	result = "Syllabus Checklist\n\n"
 	for item in items:
 		formatted_date = item["due_date"].strftime("%B %d, %Y")
-		result = result + "- [ ] " + item["title"] + " --- " + formatted_date + "\n"
+		countdown_date = countdown(item["due_date"])
+		result = result + "- [ ] " + item["title"] + " --- " + formatted_date + " " + countdown_date + "\n"
 	return result
 
 def main():
