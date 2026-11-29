@@ -32,7 +32,7 @@ running?
 git clone https://github.com/aaryapillaiedu/syllabus-checklist
 cd syllabus-checklist
 pip install pypdf
-python3 syllabus_checklist.py samples/sample_syllabus.pdf
+python3 syllabus_checklist.py path/pdf_name.pdf
 ```
 
 ## Roadmap
