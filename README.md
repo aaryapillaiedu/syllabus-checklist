@@ -35,7 +35,8 @@ cd syllabus-checklist
 
 ## Roadmap
 
-- [ ] Color code based on course 
+- [X] Countdown for each assignment
+- [ ] Sort chronologically based on time 
 - [ ] Automatically generates subtasks for each assignment
 - [ ] The task disappears once marked complete
 
